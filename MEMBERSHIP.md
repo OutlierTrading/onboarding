@@ -1,6 +1,6 @@
 # Membership maintenance
 
-Reviewed: November 7, 2026.
+Relaunch source prepared: November 25, 2026. Effective on release, not during staging.
 
 The canonical public membership comparison is https://www.outliertrading.io/pro.
 Earlier plans/specifications under docs/superpowers describe historical designs;
@@ -8,22 +8,23 @@ their /tier-comparison URLs and conflicting benefits are superseded by this refe
 
 ## Approved membership facts
 
-- Active presentation: Outlier Pro (24436187), Outlier Pro Plus (25098583), Coaching (25824765).
-- Ask Erik Q&A: included with all three paid tiers.
-- Pro Plus and Coaching: two interactive workshops monthly, automatically included.
+- Active presentation: Free, flagship Outlier Pro (24436187, $89/month standard), and Coaching (25824765).
+- Ask Erik Q&A and one interactive workshop each month are included in Pro and Coaching.
+- Membership pillars: Market Intelligence, Applied Research, Trader Development and Community.
+- OTAP is a weekly brief about simulated portfolios. Its results are hypothetical, not alerts or guaranteed performance.
 - Coaching: one private 60-minute call monthly, roadmap, collaboration folder, direct email.
-- Inner Circle is unlisted and removed from active presentations. Its legacy ID remains
-  recognized by the Wix Patreon adapter; recognition does not make it a public offer.
-- First-time Pro members: 30% off the first month by emailing Erik before regular-price checkout.
-  This offer does not automatically extend to Pro Plus or Coaching.
+- Legacy IDs remain recognized for sync and historical support, not for public enrollment.
+- Do not advertise discounts, annual incentives or individual billing arrangements on Wix.
 - Free onboarding remains available. Paid members verify in Discord and connect the
   same Discord account through Patreon; free members only need server verification.
 
 ## Updating membership
 
-Patreon controls billing, current prices, availability, access, schedules, and links.
-Wix synchronizes prices/descriptions/availability; its authored comparison benefits
-are maintained separately. A description-change review flag does not update onboarding.
+Patreon controls billing and membership access. Wix owns public membership copy and
+the displayed Pro standard rate. A recent, matching USD Patreon snapshot is required
+for direct checkout; it cannot override public copy or price. No Coaching dollar
+amount is advertised on Wix. A description-change review flag does not update onboarding.
+The public Battle Rhythm calendar carries dates; member Patreon posts carry Zoom links.
 
 For any membership change, review both repositories together:
 
