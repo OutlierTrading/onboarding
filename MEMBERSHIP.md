@@ -8,22 +8,21 @@ their /tier-comparison URLs and conflicting benefits are superseded by this refe
 
 ## Approved membership facts
 
-- Active presentation: Free, flagship Outlier Pro (24436187, $89/month standard), and Coaching (25824765).
-- Ask Erik Q&A and one interactive workshop each month are included in Pro and Coaching.
+- Two active paid tiers: Outlier Pro (24436187) and Coaching (25824765).
+- One interactive workshop each month is included in Pro and Coaching. The former Ask Erik channel is not a benefit.
 - Membership pillars: Market Intelligence, Applied Research, Trader Development and Community.
 - OTAP is a weekly brief about simulated portfolios. Its results are hypothetical, not alerts or guaranteed performance.
 - Coaching: one private 60-minute call monthly, roadmap, collaboration folder, direct email.
 - Legacy IDs remain recognized for sync and historical support, not for public enrollment.
 - Do not advertise discounts, annual incentives or individual billing arrangements on Wix.
-- Free onboarding remains available. Paid members verify in Discord and connect the
-  same Discord account through Patreon; free members only need server verification.
+- This guide is written for Pro and Coaching. Members verify in Discord and connect
+  the same Discord account through Patreon.
 
 ## Updating membership
 
 Patreon controls billing and membership access. Wix owns public membership copy and
-the displayed Pro standard rate. A recent, matching USD Patreon snapshot is required
-for direct checkout; it cannot override public copy or price. No Coaching dollar
-amount is advertised on Wix. A description-change review flag does not update onboarding.
+links to Patreon for current Pro pricing and enrollment. A description-change review
+flag does not update onboarding.
 The public Battle Rhythm calendar carries dates; member Patreon posts carry Zoom links.
 
 For any membership change, review both repositories together:

@@ -3,7 +3,7 @@
   "proStandardAmountCents": 8900,
   "paidTierIds": ["24436187", "25824765"],
   "paidTierNames": ["Outlier Pro", "Coaching"],
-  "askErikTierIds": ["24436187", "25824765"],
+  "askErikTierIds": [],
   "workshopsPerMonth": {"24436187": 1, "25824765": 1},
   "unlistedTierIds": ["25098583", "29158293"]
 }
