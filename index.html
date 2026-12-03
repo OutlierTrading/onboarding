@@ -396,6 +396,11 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 .block p { color: var(--silver-2); font-size: 15px; line-height: 1.68; margin-bottom: 14px; max-width: 820px; }
 .block p:last-child { margin-bottom: 0; }
 .block p strong { color: var(--paper); font-weight: 600; }
+.resource-notes { padding-left: 20px; margin: 0; color: var(--silver-2); font-size: 15px; line-height: 1.68; }
+.resource-notes li + li { margin-top: 8px; }
+.resource-notes strong { color: var(--paper); font-weight: 600; }
+.resource-notes + p { margin-top: 14px; }
+.playlist-links { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 0; font-size: 15px; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; padding: 0; }
 .chips li { border: 1px solid var(--rule-2); background: var(--panel); padding: 8px 12px; font-size: 13px; color: var(--paper-dim); }
 .chips.numbered { counter-reset: ch; }
@@ -441,6 +446,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 .legal { padding: 44px 0 60px; color: var(--silver-3); font-size: 11.5px; line-height: 1.7; max-width: 900px; }
 .legal strong { color: var(--silver); }
 
+@media (min-width: 1121px) and (max-width: 1240px) {
+  .top-nav-inner { gap: 16px; }
+  .nav-links { gap: 10px; }
+}
 @media (max-width: 1120px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
   .toc { display: none; }
@@ -510,6 +519,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
     </a>
     <div class="nav-links" id="navlinks">
       <a href="#start">Start</a>
+      <a href="#key-resources">Resources</a>
       <a href="#ecosystem">Ecosystem</a>
       <a href="#tiers">Tiers</a>
       <a href="#week-one">Week One</a>
@@ -577,6 +587,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
     <div class="toc-label"><span class="micro micro-dim">On this page</span></div>
     <ol id="toc-list">
       <li><a href="#start">Complete these steps first</a></li>
+      <li><a href="#key-resources">Key resources</a></li>
       <li><a href="#ecosystem">Understand the ecosystem</a></li>
       <li><a href="#tiers">What your tier includes</a></li>
       <li><a href="#week-one">Your first week</a></li>
@@ -597,6 +608,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       <summary>Sections</summary>
       <nav aria-label="Mobile contents">
         <a href="#start">Get access</a>
+        <a href="#key-resources">Key resources</a>
         <a href="#ecosystem">Where things live</a>
         <a href="#tiers">Your tier</a>
         <a href="#week-one">First week</a>
@@ -713,10 +725,87 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 02 ECOSYSTEM ═══════════════════════════ -->
-    <section class="section" id="ecosystem">
+    <!-- ══ 02 KEY RESOURCES ═══════════════════════ -->
+    <section class="section" id="key-resources" aria-labelledby="key-resources-title">
       <div class="section-head">
         <span class="num">02</span>
+        <h2 id="key-resources-title">Key Resources</h2>
+      </div>
+      <p class="section-intro">Once you’re set up, use this as your guide to the sessions, reports, and people you’ll come back to as an Outlier Pro or Coaching member.</p>
+
+      <div class="blocks">
+        <article class="block">
+          <header><span class="block-key" aria-hidden="true">01</span><h3>Weekly Livestreams</h3></header>
+          <p>Three sessions each week, each with a different job:</p>
+          <ul class="resource-notes">
+            <li><strong>Market Prep:</strong> Get ready for the trading week alongside Erik. See what’s on his radar, what he’s watching, and what could change his plan.</li>
+            <li><strong>Market Internals:</strong> Follow Erik’s analysis beyond the headline move. See what’s happening beneath the surface and how it changes the way he reads the market.</li>
+            <li><strong>Skill Development:</strong> Work on a specific part of your trading process, such as designing a study, structuring a trade, or reviewing your execution.</li>
+          </ul>
+          <p>Check the Calendar for dates and the Patreon schedule for join links and recordings.</p>
+          <div class="linkrow">
+            <a href="https://www.outliertrading.io/calendar">View the Calendar</a>
+            <a href="https://www.patreon.com/collection/421246?view=expanded" target="_blank" rel="noopener">Open the Patreon schedule</a>
+          </div>
+        </article>
+
+        <article class="block">
+          <header><span class="block-key" aria-hidden="true">02</span><h3>Trading Floor Reports</h3></header>
+          <p>Find both reports in Trading Floor on Discord:</p>
+          <ul class="resource-notes">
+            <li><strong>Daily Market Recon (DMR):</strong> A trading-day briefing on what changed across the market and which developments are worth a closer look.</li>
+            <li><strong>Outlier Trading Automated Portfolio (OTAP):</strong> A weekly review of two versions of a systematic portfolio, Simplified and Optimized. Follow how the strategies behave over time, where risk comes from, and how different rules affect the results. <strong>Testing Portfolio - not live results.</strong></li>
+          </ul>
+          <div class="linkrow">
+            <a href="https://discord.com/channels/741540222843486290/1172025938180055061" target="_blank" rel="noopener">Open Trading Floor</a>
+          </div>
+        </article>
+
+        <article class="block">
+          <header><span class="block-key" aria-hidden="true">03</span><h3>Monthly Trading Lab Workshop</h3></header>
+          <p>A hands-on working session where you practice the work traders actually do. Depending on the topic, you might turn an observation into a testable idea, evaluate whether a strategy has an edge, or work through an execution or risk decision.</p>
+          <p>You’ll work through the problem with other members, explain your reasoning, and compare your approach with Erik’s. The goal is to leave with a process you can apply to your own work.</p>
+          <p>Check the Calendar for the date and the member Patreon post for prep and the Zoom link.</p>
+          <div class="linkrow">
+            <a href="https://www.outliertrading.io/calendar">Find the next Trading Lab</a>
+          </div>
+        </article>
+
+        <article class="block">
+          <header><span class="block-key" aria-hidden="true">04</span><h3>Basic School &amp; Skill Development Library</h3></header>
+          <p><strong>Outlier Trading Basic School (OTBS) - Coming soon on Patreon.</strong> This is the self-paced curriculum. Start with Orientation, then work through lessons on markets, options, strategy research, risk, and trade review. Use the exercises and assessments to check what you can apply on your own.</p>
+          <p><strong>Skill Development Library:</strong> Go back to a recorded session when you want to sharpen a specific skill, revisit an exercise, or work through a topic at your own pace.</p>
+          <div class="linkrow">
+            <a href="https://www.patreon.com/collection/1318751?view=expanded" target="_blank" rel="noopener">Browse Skill Development replays</a>
+          </div>
+        </article>
+
+        <article class="block">
+          <header><span class="block-key" aria-hidden="true">05</span><h3>Outlier Trading Pods</h3></header>
+          <p>Pods are small, member-led groups where traders work on ideas together over time. Bring a research question, a strategy you’re developing, or a problem you’ve hit. Work through it together and come back to compare what you found.</p>
+          <p>To join, post in the OTP channel and say you’re interested.</p>
+          <div class="linkrow">
+            <a href="https://discord.com/channels/741540222843486290/1523942957441482793" target="_blank" rel="noopener">Post in the OTP channel</a>
+          </div>
+        </article>
+
+        <article class="block">
+          <header><h3>Useful Playlists</h3></header>
+          <ul class="playlist-links">
+            <li><a href="https://www.youtube.com/playlist?list=PLAFDZ3YyC4rRRsiqx8AGfxxLBf_EnHV_t" target="_blank" rel="noopener">Foundations</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLAFDZ3YyC4rRLyc9JcEi6loWJa10j6kj-" target="_blank" rel="noopener">Options Trading Application</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLAFDZ3YyC4rTXKQVNOogprorJluAXi6IB" target="_blank" rel="noopener">Trade Management</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLAFDZ3YyC4rTG0nN5qcM1dJZwJQ1uGucU" target="_blank" rel="noopener">Portfolio Management</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLAFDZ3YyC4rS82XeQx0t8jVjT_RCdw6yi" target="_blank" rel="noopener">Trading Psychology</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══ 03 ECOSYSTEM ═══════════════════════════ -->
+    <section class="section" id="ecosystem">
+      <div class="section-head">
+        <span class="num">03</span>
         <h2>Understand the ecosystem</h2>
       </div>
       <p class="section-intro">Patreon manages membership and session access. Discord is where members work together. Use the learning links when you want to go deeper on a topic.</p>
@@ -766,10 +855,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 03 TIERS ═══════════════════════════════ -->
+    <!-- ══ 04 TIERS ═══════════════════════════════ -->
     <section class="section" id="tiers">
       <div class="section-head">
-        <span class="num">03</span>
+        <span class="num">04</span>
         <h2>What your tier includes</h2>
       </div>
       <p class="section-intro">Outlier Pro includes all four membership pillars. Coaching adds private work with Erik to everything in Outlier Pro.</p>
@@ -798,7 +887,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 
             <tr class="group"><th colspan="3">Member resources</th></tr>
             <tr><th>Daily Market Recon and weekly OTAP</th><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th>Outlier Trading Basic School</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>Outlier Trading Basic School</th><td>Coming soon</td><td>Coming soon</td></tr>
             <tr><th>Skill Development collections</th><td class="yes">✓</td><td class="yes">✓</td></tr>
           </tbody>
         </table>
@@ -836,7 +925,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
               </div>
               <div class="pillar">
                 <span class="day">03</span><strong>Trader Development</strong>
-                <span>Work through Outlier Trading Basic School at your own pace: over 900 slides and 30 modules with quizzes, tests, exercises and self-assessments. Practice with weekly Skill Development, the monthly workshop, recordings and templates.</span>
+                <span>Outlier Trading Basic School is coming soon on Patreon: over 900 slides and 30 modules with quizzes, tests, exercises and self-assessments. In the meantime, use weekly Skill Development, the monthly workshop, and the recordings.</span>
               </div>
               <div class="pillar is-ongoing">
                 <span class="day">04</span><strong>Community</strong>
@@ -887,10 +976,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 </div>
     </section>
 
-    <!-- ══ 04 WEEK ONE ════════════════════════════ -->
+    <!-- ══ 05 WEEK ONE ════════════════════════════ -->
     <section class="section" id="week-one">
       <div class="section-head">
-        <span class="num">04</span>
+        <span class="num">05</span>
         <h2>Your first week</h2>
       </div>
       <p class="section-intro">Your first week is about access and orientation, not consuming the library. Work the checklist — it tracks in the sidebar as you go.</p>
@@ -910,8 +999,8 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
         <li><label><input type="checkbox" data-key="discord-verify"><span class="box">✓</span><span class="check-body"><strong>Complete verification and post an introduction</strong><span>Use the format provided in the Start Here channel.</span></span></label></li>
         <li><label><input type="checkbox" data-key="discord-role"><span class="box">✓</span><span class="check-body"><strong>Confirm the correct Discord access</strong><span>Open Trading Floor and check that you can see member posts.</span></span></label></li>
         <li><label><input type="checkbox" data-key="email"><span class="box">✓</span><span class="check-body"><strong>Add all three Outlier email addresses to your contacts</strong><span>Save the Patreon, Substack, and direct email from Erik listed in Section 01.</span></span></label></li>
-        <li><label><input type="checkbox" data-key="tier"><span class="box">✓</span><span class="check-body"><strong>Identify what your tier includes</strong><span>Review Section 03 alongside this week's Patreon post.</span></span></label></li>
-        <li><label><input type="checkbox" data-key="collections"><span class="box">✓</span><span class="check-body"><strong>Bookmark your member resources</strong><span>Start with the Patreon collections and recordings.</span></span></label></li>
+        <li><label><input type="checkbox" data-key="tier"><span class="box">✓</span><span class="check-body"><strong>Identify what your tier includes</strong><span>Review the tier section alongside this week's Patreon post.</span></span></label></li>
+        <li><label><input type="checkbox" data-key="collections"><span class="box">✓</span><span class="check-body"><strong>Bookmark your member resources</strong><span>Start with the Key Resources section above.</span></span></label></li>
         <li><label><input type="checkbox" data-key="foundations"><span class="box">✓</span><span class="check-body"><strong>Begin the Foundations playlist</strong><span>Start with what supports your current objective; do not binge.</span></span></label></li>
         <li><label><input type="checkbox" data-key="goal"><span class="box">✓</span><span class="check-body"><strong>Share one trading goal or roadblock in Discord</strong><span>This is how you start getting useful feedback.</span></span></label></li>
       </ul>
@@ -922,10 +1011,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 05 MONTH ONE ═══════════════════════════ -->
+    <!-- ══ 06 MONTH ONE ═══════════════════════════ -->
     <section class="section" id="month-one">
       <div class="section-head">
-        <span class="num">05</span>
+        <span class="num">06</span>
         <h2>Your first month</h2>
       </div>
       <p class="section-intro">Month one is about building the habits that make the community useful. Five things, in this order.</p>
@@ -1001,10 +1090,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 06 FAQ ═════════════════════════════════ -->
+    <!-- ══ 07 FAQ ═════════════════════════════════ -->
     <section class="section" id="faq">
       <div class="section-head">
-        <span class="num">06</span>
+        <span class="num">07</span>
         <h2>Common questions</h2>
       </div>
       <p class="section-intro">The questions new members ask most. If yours is not here, ask in Discord — that is what it is for.</p>
@@ -1038,7 +1127,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
         </details>
         <details>
           <summary>Which livestreams and workshops does my tier include?</summary>
-          <p>Check Section 03 alongside the current Patreon schedule post. The tier section defines standard benefits; Patreon confirms the current sessions and access links.</p>
+          <p>Check <a href="#tiers">what your tier includes</a> alongside the current Patreon schedule post. Patreon confirms the current sessions and access links.</p>
         </details>
         <details>
           <summary>When is the monthly trading workshop?</summary>
@@ -1067,11 +1156,11 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
         <details>
           <summary>How long until I see results?</summary>
           <p>There is no guaranteed timeline. Trading and investing involve significant risk, and there is no guarantee of profit, progress, or any specific result — anyone promising otherwise is selling something.</p>
-          <p>What you control is the process. Members who show their work, ask specific questions, and run After-Action Reviews consistently tend to have a working trading plan and a repeatable review habit within the first six weeks. Set a measurable six-week objective using Section 05 and judge your progress against that, not against your account balance.</p>
+          <p>What you control is the process. Members who show their work, ask specific questions, and run After-Action Reviews consistently tend to have a working trading plan and a repeatable review habit within the first six weeks. Set a measurable six-week objective using <a href="#month-one">Your first month</a> and judge your progress against that, not against your account balance.</p>
         </details>
         <details>
           <summary>Am I expected to keep up with everything?</summary>
-          <p>No. Use what helps you now and skip what does not. Your first week is about access and orientation, not consuming the library — work the checklist in Section 04 and nothing else.</p>
+          <p>No. Use what helps you now and skip what does not. Your first week is about access and orientation, not consuming the library — start with the <a href="#week-one">first-week checklist</a>.</p>
         </details>
       </div>
 
@@ -1097,10 +1186,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 07 POLICIES ════════════════════════════ -->
+    <!-- ══ 08 POLICIES ════════════════════════════ -->
     <section class="section" id="policies">
       <div class="section-head">
-        <span class="num">07</span>
+        <span class="num">08</span>
         <h2>Policies and disclaimer</h2>
       </div>
       <p class="section-intro">Read these once. They govern participation and the use of member materials.</p>
@@ -1133,10 +1222,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 08 DIRECTORY ═══════════════════════════ -->
+    <!-- ══ 09 DIRECTORY ═══════════════════════════ -->
     <section class="section" id="directory">
       <div class="section-head">
-        <span class="num">08</span>
+        <span class="num">09</span>
         <h2>Community quick links</h2>
       </div>
       <p class="section-intro">Member destinations worth bookmarking. Links do not override Patreon or Discord permissions.</p>

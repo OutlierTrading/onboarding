@@ -7,7 +7,8 @@ Onboarding document for members new to the Outlier Trading Community - welcome!
 - This onboarding guide is for the two paid tiers: Outlier Pro and Coaching.
 - Keep paid-only steps and links labeled; Patreon and Discord remain responsible for enforcing permissions.
 - Confirm Discord channel IDs and the server invite before changing access instructions.
-- Section 03 documents the one monthly trading workshop included in both tiers. Battle Rhythm carries dates; member Patreon posts carry topics, preparation and private join links.
+- Key Resources documents the one monthly Trading Lab Workshop included in both tiers. Battle Rhythm carries dates; member Patreon posts carry topics, preparation and private join links.
+- Outlier Trading Basic School is marked coming soon. Once the member download is posted in Patreon, replace the status in Key Resources and the tier section with the verified Patreon destination.
 - Recheck external links and tier benefits whenever the membership structure changes.
 
 Links last reviewed: 2026-08-16.

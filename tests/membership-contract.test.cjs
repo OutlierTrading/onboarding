@@ -18,6 +18,7 @@ test('onboarding presents only Pro and Coaching with one monthly workshop', () =
   const rows = new Map([...table.matchAll(/<tr><th>(.*?)<\/th>(.*?)<\/tr>/g)]
     .map(m => [text(m[1]), [...m[2].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(c => text(c[1]))]));
   assert.deepEqual(rows.get('Interactive Zoom workshops'), ['1 / month', '1 / month']);
+  assert.deepEqual(rows.get('Outlier Trading Basic School'), ['Coming soon', 'Coming soon']);
   assert.deepEqual(rows.get('Direct email access'), ['—', '✓']);
   assert.match(html, /https:\/\/discord\.com\/channels\/741540222843486290\/1523942957441482793/);
   assert.match(html, /Everything in Outlier Pro/);
@@ -35,6 +36,34 @@ test('access instructions and member management links remain available', () => {
     assert.ok(html.includes('mailto:' + address));
   }
   assert.doesNotMatch(html, /https:\/\/www\.outliertrading\.io\/(?:tier-comparison|outlier-pro)(?=["/#?\s]|$)/);
+});
+
+test('members can reach Key Resources and use the approved access paths', () => {
+  const section = html.match(/<section[^>]+id="key-resources"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, 'Key Resources must have its own jump target');
+  const resources = [...section.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
+    .map(([, content]) => ({ title: text(content.match(/<h3>(.*?)<\/h3>/)?.[1] ?? ''), content }));
+  assert.deepEqual(resources.map(({ title }) => title), [
+    'Weekly Livestreams', 'Trading Floor Reports', 'Monthly Trading Lab Workshop',
+    'Basic School &amp; Skill Development Library', 'Outlier Trading Pods', 'Useful Playlists'
+  ]);
+  assert.ok(html.indexOf('id="start"') < html.indexOf('id="key-resources"'));
+  assert.ok(html.indexOf('id="key-resources"') < html.indexOf('id="ecosystem"'));
+  for (const scope of ['id="navlinks"', 'id="toc-list"', 'aria-label="Mobile contents"']) {
+    assert.match(html.slice(html.indexOf(scope)).split(/<\/(?:nav|ol|div)>/)[0], /href="#key-resources"/, scope);
+  }
+  const [live, reports, lab, school, pods, playlists] = resources.map(({ content }) => content);
+  assert.match(live, /Market Prep[\s\S]*Market Internals[\s\S]*Skill Development/);
+  assert.match(live, /patreon\.com\/collection\/421246\?view=expanded/);
+  assert.match(reports, /discord\.com\/channels\/741540222843486290\/1172025938180055061/);
+  assert.match(reports, /Testing Portfolio - not live results\./);
+  assert.match(lab, /outliertrading\.io\/calendar/);
+  assert.match(school, /Coming soon on Patreon/);
+  assert.doesNotMatch(school, /href="[^"]*\/shop\b|href="#"/);
+  assert.match(school, /patreon\.com\/collection\/1318751\?view=expanded/);
+  assert.match(pods, /discord\.com\/channels\/741540222843486290\/1523942957441482793/);
+  assert.doesNotMatch(pods, /mailto:/);
+  assert.equal((playlists.match(/href="https:\/\/www\.youtube\.com\/playlist/g) ?? []).length, 5);
 });
 
 test('peer membership manifest matches when supplied', { skip: !process.env.MEMBERSHIP_PEER_ROOT }, () => {
