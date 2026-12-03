@@ -45,14 +45,14 @@ test('members can reach Key Resources and use the approved access paths', () => 
     .map(([, content]) => ({ title: text(content.match(/<h3>(.*?)<\/h3>/)?.[1] ?? ''), content }));
   assert.deepEqual(resources.map(({ title }) => title), [
     'Weekly Livestreams', 'Trading Floor Reports', 'Monthly Trading Lab Workshop',
-    'Basic School &amp; Skill Development Library', 'Outlier Trading Pods', 'Useful Playlists'
+    'Basic School &amp; Skill Development Library', 'Outlier Trading Pods', 'Project No Code', 'Useful Playlists'
   ]);
   assert.ok(html.indexOf('id="start"') < html.indexOf('id="key-resources"'));
   assert.ok(html.indexOf('id="key-resources"') < html.indexOf('id="ecosystem"'));
   for (const scope of ['id="navlinks"', 'id="toc-list"', 'aria-label="Mobile contents"']) {
     assert.match(html.slice(html.indexOf(scope)).split(/<\/(?:nav|ol|div)>/)[0], /href="#key-resources"/, scope);
   }
-  const [live, reports, lab, school, pods, playlists] = resources.map(({ content }) => content);
+  const [live, reports, lab, school, pods, project, playlists] = resources.map(({ content }) => content);
   assert.match(live, /Market Prep[\s\S]*Market Internals[\s\S]*Skill Development/);
   assert.match(live, /patreon\.com\/collection\/421246\?view=expanded/);
   assert.match(reports, /discord\.com\/channels\/741540222843486290\/1172025938180055061/);
@@ -63,6 +63,9 @@ test('members can reach Key Resources and use the approved access paths', () => 
   assert.match(school, /patreon\.com\/collection\/1318751\?view=expanded/);
   assert.match(pods, /discord\.com\/channels\/741540222843486290\/1523942957441482793/);
   assert.doesNotMatch(pods, /mailto:/);
+  assert.match(project, /href="https:\/\/www\.outliertrading\.io\/project-no-code"/);
+  assert.match(project, /href="https:\/\/www\.patreon\.com\/cw\/OutlierTrading\/collections"/);
+  assert.match(text(project), /Collections.+Project No Code \/ O\/TOC.+tag/);
   assert.equal((playlists.match(/href="https:\/\/www\.youtube\.com\/playlist/g) ?? []).length, 5);
 });
 
