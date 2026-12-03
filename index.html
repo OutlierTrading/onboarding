@@ -192,7 +192,7 @@ body.is-searching .search-clear { display: block; }
   border: 0; border-left: 2px solid var(--rule);
   color: var(--silver-2); font-size: 13.5px; font-weight: 500; line-height: 1.35; transition: all .15s;
 }
-.toc a::before { content: '0' counter(toc); position: absolute; left: 12px; top: 11px; font-family: var(--mono); font-size: 10px; color: var(--silver-3); }
+.toc a::before { content: counter(toc, decimal-leading-zero); position: absolute; left: 12px; top: 11px; font-family: var(--mono); font-size: 10px; color: var(--silver-3); }
 .toc a:hover { color: var(--paper); background: rgba(255,255,255,.03); border-left-color: var(--rule-2); }
 .toc a.is-active { color: var(--gold); border-left-color: var(--gold); background: var(--gold-soft); }
 .toc a.is-active::before { color: var(--gold); }
@@ -401,6 +401,19 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 .resource-notes strong { color: var(--paper); font-weight: 600; }
 .resource-notes + p { margin-top: 14px; }
 .playlist-links { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.glossary-groups { display: grid; gap: 10px; }
+.glossary-group { border: 1px solid var(--rule); background: var(--ink-2); }
+.glossary-group > summary { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; padding: 15px clamp(14px, 3vw, 24px); color: var(--paper); font-size: clamp(17px, 2vw, 20px); font-weight: 600; }
+.glossary-group > summary::-webkit-details-marker { display: none; }
+.glossary-group > summary::after { content: '+'; color: var(--gold); min-width: 1em; text-align: center; }
+.glossary-group[open] > summary::after { content: '−'; }
+.glossary-group > summary:hover, .glossary-group[open] > summary { background: var(--ink-3); }
+.glossary-count { margin-left: auto; color: var(--silver-2); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.glossary-list { margin: 0; }
+.glossary-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 8px 24px; padding: 14px clamp(14px, 3vw, 24px); border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.6; }
+.glossary-entry dt { color: var(--paper); font-weight: 600; }
+.glossary-entry dd { margin: 0; color: var(--silver-2); }
+@media (max-width: 620px) { .glossary-entry { grid-template-columns: 1fr; gap: 4px; } }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; padding: 0; }
 .chips li { border: 1px solid var(--rule-2); background: var(--panel); padding: 8px 12px; font-size: 13px; color: var(--paper-dim); }
 .chips.numbered { counter-reset: ch; }
@@ -588,6 +601,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
     <ol id="toc-list">
       <li><a href="#start">Complete these steps first</a></li>
       <li><a href="#key-resources">Key resources</a></li>
+      <li><a href="#glossary">Glossary</a></li>
       <li><a href="#ecosystem">Understand the ecosystem</a></li>
       <li><a href="#tiers">What your tier includes</a></li>
       <li><a href="#week-one">Your first week</a></li>
@@ -609,6 +623,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       <nav aria-label="Mobile contents">
         <a href="#start">Get access</a>
         <a href="#key-resources">Key resources</a>
+        <a href="#glossary">Glossary</a>
         <a href="#ecosystem">Where things live</a>
         <a href="#tiers">Your tier</a>
         <a href="#week-one">First week</a>
@@ -802,10 +817,727 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 03 ECOSYSTEM ═══════════════════════════ -->
-    <section class="section" id="ecosystem">
+    <!-- ══ 03 GLOSSARY ════════════════════════════ -->
+    <section class="section" id="glossary" aria-labelledby="glossary-title">
       <div class="section-head">
         <span class="num">03</span>
+        <h2 id="glossary-title">How We Talk in Outlier Trading</h2>
+      </div>
+      <p class="section-intro">A field guide to the language you’ll hear in livestreams, Discord, and our reports. Open a category to browse, or use the page search with the term or acronym you heard.</p>
+      <div class="glossary-groups">
+        <details class="glossary-group" id="glossary-outlier">
+          <summary><span>Outlier &amp; military language</span><span class="glossary-count">28 terms</span></summary>
+          <dl class="glossary-list">
+            <div class="glossary-entry" id="term-aar">
+              <dt>AAR - After-Action Review</dt>
+              <dd>Compare what you planned with what actually happened. Separate decision quality from the outcome and identify what to keep or change.</dd>
+            </div>
+            <div class="glossary-entry" id="term-backbrief">
+              <dt>Backbrief</dt>
+              <dd>Restate the plan in your own words to check that you understand the objective, the steps, and the constraints.</dd>
+            </div>
+            <div class="glossary-entry" id="term-battle-rhythm">
+              <dt>Battle Rhythm</dt>
+              <dd>The recurring schedule for preparing, learning, practicing, and reviewing together. On the calendar, it brings focus topics, sessions, homework, and workshops into one place.</dd>
+            </div>
+            <div class="glossary-entry" id="term-bluf">
+              <dt>BLUF - Bottom Line Up Front</dt>
+              <dd>State the conclusion first, then give the evidence. In a research post, lead with whether the result held up, not with every step you took to get there.</dd>
+            </div>
+            <div class="glossary-entry" id="term-coa">
+              <dt>COA - Course of Action</dt>
+              <dd>One plausible way to proceed. Doing nothing is a valid COA when the evidence or conditions do not warrant action.</dd>
+            </div>
+            <div class="glossary-entry" id="term-commanders-intent">
+              <dt>Commander’s Intent</dt>
+              <dd>The purpose behind a plan and the result it is meant to achieve. It helps you adapt the steps without losing sight of the objective.</dd>
+            </div>
+            <div class="glossary-entry" id="term-conops">
+              <dt>CONOPS - Concept of Operations</dt>
+              <dd>A high-level explanation of how a plan will work. It connects the objective, the sequence of work, and the way the pieces fit together.</dd>
+            </div>
+            <div class="glossary-entry" id="term-contingency">
+              <dt>Contingency Plan</dt>
+              <dd>A prepared response for something that might disrupt the main plan. Decide what to do if a data source fails before you need the data.</dd>
+            </div>
+            <div class="glossary-entry" id="term-decision-point">
+              <dt>Decision Point</dt>
+              <dd>A condition that requires you to make or revisit a decision. For example: if the research result disappears after realistic costs, reassess it.</dd>
+            </div>
+            <div class="glossary-entry" id="term-elo">
+              <dt>ELO - Enabling Learning Objective</dt>
+              <dd>A smaller skill that supports the final learning goal. Writing a measurable hypothesis might be an ELO for learning to design a strategy test.</dd>
+            </div>
+            <div class="glossary-entry" id="term-frago">
+              <dt>FRAGO - Fragmentary Order</dt>
+              <dd>A change to part of an existing plan. In trading terms, update what changed without rewriting the entire plan.</dd>
+            </div>
+            <div class="glossary-entry" id="term-isr">
+              <dt>ISR - Intelligence, Surveillance, Reconnaissance</dt>
+              <dd>Gather information, monitor developments, and investigate what warrants a closer look. Market Recon is one example of how we put this into practice.</dd>
+            </div>
+            <div class="glossary-entry" id="term-left-right-limits">
+              <dt>Left and Right Limits</dt>
+              <dd>The boundaries you agree to operate within, such as approved setups, size limits, or risk limits.</dd>
+            </div>
+            <div class="glossary-entry" id="term-main-effort">
+              <dt>Main Effort</dt>
+              <dd>The task that gets priority when time or attention is limited. Fixing unreliable data can matter more than searching for another setup.</dd>
+            </div>
+            <div class="glossary-entry" id="term-mid-fight">
+              <dt>Mid Fight</dt>
+              <dd>What you’re preparing for farther out. The Outlier calendar uses this for the current- and next-month view.</dd>
+            </div>
+            <div class="glossary-entry" id="term-near-fight">
+              <dt>Near Fight</dt>
+              <dd>What’s immediately ahead. The Outlier calendar uses this for the current week.</dd>
+            </div>
+            <div class="glossary-entry" id="term-ooda">
+              <dt>OODA Loop - Observe, Orient, Decide, Act</dt>
+              <dd>Take in what happened, put it in context, decide, and act. Repeat when new evidence changes the picture.</dd>
+            </div>
+            <div class="glossary-entry" id="term-recon">
+              <dt>Recon - Reconnaissance</dt>
+              <dd>An initial look to decide where to investigate further. Something can be worth researching without being worth trading.</dd>
+            </div>
+            <div class="glossary-entry" id="term-roe">
+              <dt>ROE - Rules of Engagement</dt>
+              <dd>Here, the conditions and constraints that govern when you act. In finance, ROE can also mean return on equity, so check the context.</dd>
+            </div>
+            <div class="glossary-entry" id="term-sitrep">
+              <dt>SITREP - Situation Report</dt>
+              <dd>A short update on where things stand, what changed, what matters, and what you’re watching or doing next.</dd>
+            </div>
+            <div class="glossary-entry" id="term-sop">
+              <dt>SOP - Standard Operating Procedure</dt>
+              <dd>A written sequence for a repeatable task, such as validating data, logging a trade, or reviewing a strategy.</dd>
+            </div>
+            <div class="glossary-entry" id="term-tlo">
+              <dt>TLO - Terminal Learning Objective</dt>
+              <dd>What you should be able to do by the end of a learning block. Designing a test is an objective; watching a set number of videos is an activity.</dd>
+            </div>
+            <div class="glossary-entry" id="term-dmr">
+              <dt>DMR - Daily Market Recon</dt>
+              <dd>The trading-day market briefing posted in Trading Floor. See Key Resources for the Discord link.</dd>
+            </div>
+            <div class="glossary-entry" id="term-otap">
+              <dt>OTAP - Outlier Trading Automated Portfolio</dt>
+              <dd>The weekly brief on Outlier’s Simplified and Optimized testing portfolios. Testing Portfolio - not live results.</dd>
+            </div>
+            <div class="glossary-entry" id="term-otbs">
+              <dt>OTBS - Outlier Trading Basic School</dt>
+              <dd>The self-paced Outlier trading curriculum. See Key Resources for availability.</dd>
+            </div>
+            <div class="glossary-entry" id="term-otp">
+              <dt>OTP</dt>
+              <dd>In a Discord channel or a conversation about joining a group, OTP means Outlier Trading Pods. In a lesson about working through a trade, OTP may mean Outlier Trade Process. Use the topic to tell which one.</dd>
+            </div>
+            <div class="glossary-entry" id="term-outlier-pods">
+              <dt>Outlier Trading Pods</dt>
+              <dd>Member-led groups for working through trading ideas and research with peers. Use Key Resources for the Discord signup instructions.</dd>
+            </div>
+            <div class="glossary-entry" id="term-outlier-trade-process">
+              <dt>Outlier Trade Process</dt>
+              <dd>The Outlier Basic School topic for working through an individual trade as a repeatable process. Also abbreviated OTP in course material.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="glossary-group" id="glossary-options">
+          <summary><span>Options mechanics &amp; structures</span><span class="glossary-count">36 terms</span></summary>
+          <dl class="glossary-list">
+            <div class="glossary-entry" id="term-underlying">
+              <dt>Underlying</dt>
+              <dd>The asset or index an option references.</dd>
+            </div>
+            <div class="glossary-entry" id="term-spot">
+              <dt>Spot</dt>
+              <dd>The current price or level of the underlying. It isn’t the strike or the option premium.</dd>
+            </div>
+            <div class="glossary-entry" id="term-call">
+              <dt>Call</dt>
+              <dd>A contract that gives the holder the right to buy at the strike under the contract’s terms. A cash-settled call pays the applicable cash amount instead of delivering the asset.</dd>
+            </div>
+            <div class="glossary-entry" id="term-put">
+              <dt>Put</dt>
+              <dd>A contract that gives the holder the right to sell at the strike under the contract’s terms. A cash-settled put pays the applicable cash amount instead of delivering the asset.</dd>
+            </div>
+            <div class="glossary-entry" id="term-strike">
+              <dt>Strike Price</dt>
+              <dd>The price specified in the option contract at which the underlying may be bought or sold, or the reference level for a cash settlement.</dd>
+            </div>
+            <div class="glossary-entry" id="term-expiration">
+              <dt>Expiration</dt>
+              <dd>When the option contract ends. The last trading time and the exercise cutoff can differ, so check the product and broker rules.</dd>
+            </div>
+            <div class="glossary-entry" id="term-dte">
+              <dt>DTE - Days to Expiration</dt>
+              <dd>How many days remain until an option expires. Check whether the platform displays calendar days or trading days.</dd>
+            </div>
+            <div class="glossary-entry" id="term-0dte">
+              <dt>0DTE - Zero Days to Expiration</dt>
+              <dd>An option expiring the same trading day. It does not mean the contract was first listed that day.</dd>
+            </div>
+            <div class="glossary-entry" id="term-premium">
+              <dt>Premium</dt>
+              <dd>The option’s price. It is paid by the buyer and received by the seller; it is not the same as the seller’s profit.</dd>
+            </div>
+            <div class="glossary-entry" id="term-multiplier">
+              <dt>Contract Multiplier</dt>
+              <dd>The factor used to convert a quoted price into dollars. A $2.00 quote with a multiplier of 100 represents $200 before fees; check the specific contract.</dd>
+            </div>
+            <div class="glossary-entry" id="term-itm">
+              <dt>ITM - In the Money</dt>
+              <dd>An option with positive intrinsic value. A call is ITM above its strike; a put is ITM below its strike. ITM does not tell you if the trade is profitable.</dd>
+            </div>
+            <div class="glossary-entry" id="term-atm">
+              <dt>ATM - At the Money</dt>
+              <dd>A strike at, or in everyday use close to, the current underlying price.</dd>
+            </div>
+            <div class="glossary-entry" id="term-otm">
+              <dt>OTM - Out of the Money</dt>
+              <dd>An option with no intrinsic value and a strike on the unfavorable side of spot: above spot for a call and below spot for a put.</dd>
+            </div>
+            <div class="glossary-entry" id="term-intrinsic-value">
+              <dt>Intrinsic Value</dt>
+              <dd>How much an option is in the money, if at all. A $100-strike call with the stock at $103 has $3 of intrinsic value per share.</dd>
+            </div>
+            <div class="glossary-entry" id="term-extrinsic-value">
+              <dt>Extrinsic Value</dt>
+              <dd>The part of the premium above intrinsic value. Also called time value, though it reflects more than time alone.</dd>
+            </div>
+            <div class="glossary-entry" id="term-exercise">
+              <dt>Exercise</dt>
+              <dd>The option holder invokes the contractual right. That may result in an underlying transaction or a cash settlement, depending on the contract.</dd>
+            </div>
+            <div class="glossary-entry" id="term-assignment">
+              <dt>Assignment</dt>
+              <dd>A short option holder is required to fulfill the contract after a holder exercises. Traders often say “I got assigned” to describe the seller’s side.</dd>
+            </div>
+            <div class="glossary-entry" id="term-american-style">
+              <dt>American-Style Exercise</dt>
+              <dd>An option holder can generally exercise before or at expiration, subject to applicable deadlines. This does not describe geography or settlement type.</dd>
+            </div>
+            <div class="glossary-entry" id="term-european-style">
+              <dt>European-Style Exercise</dt>
+              <dd>An option holder can exercise only at expiration. This does not describe geography or settlement type.</dd>
+            </div>
+            <div class="glossary-entry" id="term-cash-settlement">
+              <dt>Cash Settlement</dt>
+              <dd>The contract is settled with a cash amount rather than delivery of the underlying asset.</dd>
+            </div>
+            <div class="glossary-entry" id="term-physical-settlement">
+              <dt>Physical Settlement</dt>
+              <dd>Shares or another underlying asset are delivered under the contract terms instead of settling only with cash.</dd>
+            </div>
+            <div class="glossary-entry" id="term-pin-risk">
+              <dt>Pin Risk</dt>
+              <dd>When a physically settled option ends near its strike, uncertain exercise and assignment can leave you with an unexpected underlying position.</dd>
+            </div>
+            <div class="glossary-entry" id="term-open-interest">
+              <dt>OI - Open Interest</dt>
+              <dd>Contracts still outstanding at the reporting point. Unlike volume, it does not count every trade during the session.</dd>
+            </div>
+            <div class="glossary-entry" id="term-leg">
+              <dt>Leg</dt>
+              <dd>One component of a multi-part position, such as the short call in a vertical.</dd>
+            </div>
+            <div class="glossary-entry" id="term-option-spread">
+              <dt>Option Spread</dt>
+              <dd>A position built from related option legs. In a discussion about quotes or fills, “spread” often means the bid-ask spread instead.</dd>
+            </div>
+            <div class="glossary-entry" id="term-vertical">
+              <dt>Vertical Spread</dt>
+              <dd>An options structure using different strikes of the same option type and expiration.</dd>
+            </div>
+            <div class="glossary-entry" id="term-calendar">
+              <dt>Calendar Spread</dt>
+              <dd>An options structure using different expirations at the same strike and with the same option type. On the website, “the Calendar” usually means the community schedule.</dd>
+            </div>
+            <div class="glossary-entry" id="term-diagonal">
+              <dt>Diagonal Spread</dt>
+              <dd>An options structure using different strikes and expirations of the same option type.</dd>
+            </div>
+            <div class="glossary-entry" id="term-ratio-spread">
+              <dt>Ratio Spread</dt>
+              <dd>A spread with unequal contract quantities on its legs, such as one option against two others. The ratio matters to its exposure.</dd>
+            </div>
+            <div class="glossary-entry" id="term-straddle">
+              <dt>Straddle</dt>
+              <dd>A call and a put at the same strike and expiration. Both can be bought or both sold.</dd>
+            </div>
+            <div class="glossary-entry" id="term-strangle">
+              <dt>Strangle</dt>
+              <dd>A call and a put at different strikes with the same expiration, typically with the put strike below the call strike.</dd>
+            </div>
+            <div class="glossary-entry" id="term-iron-condor">
+              <dt>Iron Condor</dt>
+              <dd>A structure combining a put vertical and a call vertical at the same expiration, typically with four distinct strikes.</dd>
+            </div>
+            <div class="glossary-entry" id="term-covered-call">
+              <dt>Covered Call</dt>
+              <dd>A short call paired with enough of the underlying to meet delivery if assigned. It still carries downside risk from owning the underlying.</dd>
+            </div>
+            <div class="glossary-entry" id="term-covered-strangle">
+              <dt>Covered Strangle</dt>
+              <dd>A covered call plus a short put. The long shares cover delivery on the call; the short put adds potential downside exposure.</dd>
+            </div>
+            <div class="glossary-entry" id="term-debit">
+              <dt>Debit</dt>
+              <dd>Net premium paid to open or close a position. It is a cash flow, not automatically the position’s maximum risk.</dd>
+            </div>
+            <div class="glossary-entry" id="term-credit">
+              <dt>Credit</dt>
+              <dd>Net premium received to open or close a position. A credit received at entry is not realized profit.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="glossary-group" id="glossary-volatility">
+          <summary><span>Volatility &amp; Greeks</span><span class="glossary-count">20 terms</span></summary>
+          <dl class="glossary-list">
+            <div class="glossary-entry" id="term-vol">
+              <dt>Vol</dt>
+              <dd>In an options discussion, read “vol” as volatility by default. “Vol got crushed after earnings” refers to implied volatility; “50,000 contracts of vol traded today” means volume. If the context is unclear, ask which measure and time window the speaker means.</dd>
+            </div>
+            <div class="glossary-entry" id="term-volatility">
+              <dt>Volatility</dt>
+              <dd>How much price returns vary over time. It describes the size of moves, not whether prices rise or fall.</dd>
+            </div>
+            <div class="glossary-entry" id="term-implied-volatility">
+              <dt>IV - Implied Volatility</dt>
+              <dd>The volatility input consistent with an option price under a pricing model. It reflects how options are priced; it is not a guarantee of future movement.</dd>
+            </div>
+            <div class="glossary-entry" id="term-realized-volatility">
+              <dt>RV - Realized Volatility</dt>
+              <dd>How much returns actually varied over a specified window. Compare it with implied volatility over a comparable horizon and using compatible units.</dd>
+            </div>
+            <div class="glossary-entry" id="term-historical-volatility">
+              <dt>HV - Historical Volatility</dt>
+              <dd>Volatility estimated from past prices. Often used interchangeably with realized volatility, but platforms may use different windows or calculations.</dd>
+            </div>
+            <div class="glossary-entry" id="term-vol-point">
+              <dt>Vol Point</dt>
+              <dd>One percentage point of volatility. A change from 20% to 22% IV is two vol points, a 10% increase relative to the starting value.</dd>
+            </div>
+            <div class="glossary-entry" id="term-iv-rank">
+              <dt>IV Rank</dt>
+              <dd>Where current IV sits between the high and low over a lookback. A single extreme reading can change the rank substantially.</dd>
+            </div>
+            <div class="glossary-entry" id="term-iv-percentile">
+              <dt>IV Percentile</dt>
+              <dd>The share of observations in a lookback with IV below the current reading. It is not the same as position within the high–low range.</dd>
+            </div>
+            <div class="glossary-entry" id="term-iv-crush">
+              <dt>IV Crush</dt>
+              <dd>A sharp drop in implied volatility, often after an anticipated event. The underlying can move in your favor while an option loses value.</dd>
+            </div>
+            <div class="glossary-entry" id="term-skew">
+              <dt>Volatility Skew</dt>
+              <dd>How implied volatility differs across strikes within the same expiration.</dd>
+            </div>
+            <div class="glossary-entry" id="term-term-structure">
+              <dt>Volatility Term Structure</dt>
+              <dd>How volatility differs across maturities. In an options discussion, compare similar strikes or moneyness and specify whether you mean option IV or a volatility futures curve.</dd>
+            </div>
+            <div class="glossary-entry" id="term-expected-move">
+              <dt>Expected Move</dt>
+              <dd>An options-based estimate of move size over a stated horizon. It is not a direction call or a guaranteed range; different estimation methods can give different values.</dd>
+            </div>
+            <div class="glossary-entry" id="term-delta">
+              <dt>Delta</dt>
+              <dd>The estimated change in option price for a small change in underlying price, holding other model inputs constant. Delta is not an exact probability of expiring ITM.</dd>
+            </div>
+            <div class="glossary-entry" id="term-gamma">
+              <dt>Gamma</dt>
+              <dd>How much delta is estimated to change for a small move in the underlying. The delta you saw at entry need not be the delta you carry later.</dd>
+            </div>
+            <div class="glossary-entry" id="term-theta">
+              <dt>Theta</dt>
+              <dd>The estimated effect of time passing on an option’s price, other things equal. A quote can still rise even if its theta is negative.</dd>
+            </div>
+            <div class="glossary-entry" id="term-vega">
+              <dt>Vega</dt>
+              <dd>The estimated change in option price for a one-percentage-point change in implied volatility, other things equal.</dd>
+            </div>
+            <div class="glossary-entry" id="term-rho">
+              <dt>Rho</dt>
+              <dd>The estimated change in option price for a one-percentage-point change in the interest-rate input, other things equal.</dd>
+            </div>
+            <div class="glossary-entry" id="term-long-vol">
+              <dt>Long Vol</dt>
+              <dd>Exposure generally positioned to benefit from higher implied volatility, larger realized moves, or both. Ask which one the speaker means.</dd>
+            </div>
+            <div class="glossary-entry" id="term-short-vol">
+              <dt>Short Vol</dt>
+              <dd>Exposure generally positioned to benefit from lower implied volatility, smaller realized moves, or both. It does not describe whether the trader is bullish or bearish.</dd>
+            </div>
+            <div class="glossary-entry" id="term-vrp">
+              <dt>VRP - Volatility Risk Premium</dt>
+              <dd>Compensation investors may demand for bearing volatility risk. Traders often study it by comparing implied pricing with subsequent realized variation; that comparison alone is not a trade result.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="glossary-group" id="glossary-markets">
+          <summary><span>Markets &amp; market internals</span><span class="glossary-count">25 terms</span></summary>
+          <dl class="glossary-list">
+            <div class="glossary-entry" id="term-index">
+              <dt>Index</dt>
+              <dd>A calculated measure of a basket of assets. It is a benchmark, not a fund you buy directly.</dd>
+            </div>
+            <div class="glossary-entry" id="term-etf">
+              <dt>ETF - Exchange-Traded Fund</dt>
+              <dd>A fund with shares that trade on an exchange. It may track an index, but not all ETFs do.</dd>
+            </div>
+            <div class="glossary-entry" id="term-spx">
+              <dt>SPX</dt>
+              <dd>The ticker used for the S&amp;P 500 index. When options traders say “SPX,” they may mean the index level or the options on that index.</dd>
+            </div>
+            <div class="glossary-entry" id="term-spy">
+              <dt>SPY</dt>
+              <dd>An ETF that tracks the S&amp;P 500. SPY options reference ETF shares; SPX options reference the index. Check the contract specs rather than treating them as interchangeable.</dd>
+            </div>
+            <div class="glossary-entry" id="term-market-cap">
+              <dt>Market Capitalization</dt>
+              <dd>A company’s share price multiplied by its shares outstanding. Large-, mid-, and small-cap describe relative company size; cutoffs depend on the classification.</dd>
+            </div>
+            <div class="glossary-entry" id="term-float">
+              <dt>Float</dt>
+              <dd>The shares generally available for public trading. Float can be smaller than total shares outstanding.</dd>
+            </div>
+            <div class="glossary-entry" id="term-breadth">
+              <dt>Market Breadth</dt>
+              <dd>How widely a move is shared across a group of securities. An index can rise while most of its constituents fall.</dd>
+            </div>
+            <div class="glossary-entry" id="term-ad-line">
+              <dt>A/D Line - Advance/Decline Line</dt>
+              <dd>A running total of the number of advancing securities minus declining securities, measured within a stated group.</dd>
+            </div>
+            <div class="glossary-entry" id="term-market-internals">
+              <dt>Market Internals</dt>
+              <dd>Readings beneath the index headline, such as breadth, trading volume, and new highs or lows. It is also the name of an Outlier livestream.</dd>
+            </div>
+            <div class="glossary-entry" id="term-relative-strength">
+              <dt>Relative Strength</dt>
+              <dd>Performance of one asset relative to a benchmark or peer. Do not assume this means RSI.</dd>
+            </div>
+            <div class="glossary-entry" id="term-rsi">
+              <dt>RSI - Relative Strength Index</dt>
+              <dd>A momentum indicator based on an asset’s own recent price gains and losses. It does not compare the asset with a benchmark.</dd>
+            </div>
+            <div class="glossary-entry" id="term-sector-rotation">
+              <dt>Sector Rotation</dt>
+              <dd>A shift in market leadership between sectors. A flat index can hide meaningful shifts underneath.</dd>
+            </div>
+            <div class="glossary-entry" id="term-risk-on">
+              <dt>Risk-On</dt>
+              <dd>Shorthand for a period when riskier assets tend to be favored. It is a broad description, not a rule for every asset.</dd>
+            </div>
+            <div class="glossary-entry" id="term-risk-off">
+              <dt>Risk-Off</dt>
+              <dd>Shorthand for a period when investors generally pull back from riskier exposures. It does not guarantee that all defensive assets rise.</dd>
+            </div>
+            <div class="glossary-entry" id="term-regime">
+              <dt>Market Regime</dt>
+              <dd>An environment defined by characteristics such as trend, volatility, or liquidity. In a study, state how you classify it and what was knowable at the time.</dd>
+            </div>
+            <div class="glossary-entry" id="term-vix">
+              <dt>VIX - Cboe Volatility Index</dt>
+              <dd>A measure derived from SPX option quotes reflecting annualized implied volatility over a roughly 30-day horizon. It measures expected variation, not market direction.</dd>
+            </div>
+            <div class="glossary-entry" id="term-contango">
+              <dt>Contango</dt>
+              <dd>A futures curve with later contracts priced above nearer contracts. Specify the product and maturities; a VIX futures curve is not the same as the SPX implied volatility curve.</dd>
+            </div>
+            <div class="glossary-entry" id="term-backwardation">
+              <dt>Backwardation</dt>
+              <dd>A futures curve with nearer contracts priced above later contracts. On its own, it does not forecast the direction of the underlying.</dd>
+            </div>
+            <div class="glossary-entry" id="term-yield-curve">
+              <dt>Yield Curve</dt>
+              <dd>Yields for comparable bonds across maturities. Name the maturities when discussing a steep or flat curve.</dd>
+            </div>
+            <div class="glossary-entry" id="term-inversion">
+              <dt>Yield Curve Inversion</dt>
+              <dd>A shorter maturity yields more than a longer one. Which two maturities you use matters.</dd>
+            </div>
+            <div class="glossary-entry" id="term-bps">
+              <dt>Bps - Basis Points</dt>
+              <dd>One basis point is 0.01 percentage points. A yield rising from 4.00% to 4.25% rose 25 basis points.</dd>
+            </div>
+            <div class="glossary-entry" id="term-catalyst">
+              <dt>Catalyst</dt>
+              <dd>An event or development that could change expectations, such as an earnings release. A catalyst is not a forecast of direction.</dd>
+            </div>
+            <div class="glossary-entry" id="term-tape">
+              <dt>Tape</dt>
+              <dd>The stream of actual trades, or informally how a market is trading. In “the tape looks weak,” the speaker is describing behavior, not necessarily a specific indicator.</dd>
+            </div>
+            <div class="glossary-entry" id="term-flow">
+              <dt>Flow</dt>
+              <dd>Buying and selling activity. A large options trade alone does not tell you whether it opens a position, closes one, or hedges another exposure.</dd>
+            </div>
+            <div class="glossary-entry" id="term-rvol">
+              <dt>RVOL - Relative Volume</dt>
+              <dd>Trading volume compared with a stated benchmark, often typical volume for the same time of day. This is not RV, realized volatility.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="glossary-group" id="glossary-execution">
+          <summary><span>Trading, execution &amp; risk</span><span class="glossary-count">38 terms</span></summary>
+          <dl class="glossary-list">
+            <div class="glossary-entry" id="term-long">
+              <dt>Long</dt>
+              <dd>Owning a position or carrying positive exposure to something. Long a put means owning the put, not necessarily being bullish on the underlying.</dd>
+            </div>
+            <div class="glossary-entry" id="term-short">
+              <dt>Short</dt>
+              <dd>An obligation from selling something you did not already own, or negative exposure to a named risk. “Short a put” describes the option position, not a bearish view of the stock.</dd>
+            </div>
+            <div class="glossary-entry" id="term-bid">
+              <dt>Bid</dt>
+              <dd>A quoted price to buy a stated quantity. The best displayed bid is the highest displayed buy price at that moment.</dd>
+            </div>
+            <div class="glossary-entry" id="term-ask">
+              <dt>Ask</dt>
+              <dd>A quoted price to sell a stated quantity. Also called the offer.</dd>
+            </div>
+            <div class="glossary-entry" id="term-mid">
+              <dt>Mid</dt>
+              <dd>The midpoint between bid and ask. A $1.00 bid and $1.20 ask give a $1.10 mid, not a guaranteed fill at $1.10.</dd>
+            </div>
+            <div class="glossary-entry" id="term-mark">
+              <dt>Mark</dt>
+              <dd>The price used to value a position. A broker may use a midpoint or another method; that value is not necessarily executable.</dd>
+            </div>
+            <div class="glossary-entry" id="term-bid-ask-spread">
+              <dt>Bid-Ask Spread</dt>
+              <dd>The gap between the quoted bid and ask. “The spread is wide” usually refers to quotes, not a multi-leg options structure.</dd>
+            </div>
+            <div class="glossary-entry" id="term-nbbo">
+              <dt>NBBO - National Best Bid and Offer</dt>
+              <dd>The consolidated best displayed bid and offer reported across relevant U.S. venues. It does not show all the size available away from those prices.</dd>
+            </div>
+            <div class="glossary-entry" id="term-volume">
+              <dt>Volume</dt>
+              <dd>The number of shares or contracts traded over a stated period. In options talk, “vol” can mean volume when the conversation is about contracts traded, but volatility is the default.</dd>
+            </div>
+            <div class="glossary-entry" id="term-liquidity">
+              <dt>Liquidity</dt>
+              <dd>How readily you can transact meaningful size without moving the price much. Spread, depth, and the ability to trade when you need to all matter.</dd>
+            </div>
+            <div class="glossary-entry" id="term-depth">
+              <dt>Market Depth</dt>
+              <dd>The quantity quoted at and beyond the best prices. A tight spread can still come with little depth.</dd>
+            </div>
+            <div class="glossary-entry" id="term-size">
+              <dt>Size</dt>
+              <dd>The quantity involved. “My size” typically means position size; “size at the bid” means the quantity quoted there.</dd>
+            </div>
+            <div class="glossary-entry" id="term-market-order">
+              <dt>Market Order</dt>
+              <dd>An order that prioritizes execution at available prices rather than setting a price limit. The last traded price is not a promised fill.</dd>
+            </div>
+            <div class="glossary-entry" id="term-limit-order">
+              <dt>Limit Order</dt>
+              <dd>An order that sets the worst acceptable price. It can fill at that price or better but may not fill at all.</dd>
+            </div>
+            <div class="glossary-entry" id="term-stop-order">
+              <dt>Stop Order</dt>
+              <dd>An order that becomes a market order when its trigger is reached. The stop price is not a guaranteed exit price.</dd>
+            </div>
+            <div class="glossary-entry" id="term-stop-limit">
+              <dt>Stop-Limit Order</dt>
+              <dd>An order that becomes a limit order after its stop trigger is reached. It can remain unfilled if the market moves past the limit.</dd>
+            </div>
+            <div class="glossary-entry" id="term-fill">
+              <dt>Fill</dt>
+              <dd>An actual execution. A partial fill means only some of the requested quantity traded.</dd>
+            </div>
+            <div class="glossary-entry" id="term-slippage">
+              <dt>Slippage</dt>
+              <dd>The difference between an execution price and a specified benchmark, such as the arrival midpoint or the price assumed in a test.</dd>
+            </div>
+            <div class="glossary-entry" id="term-tick-size">
+              <dt>Tick Size</dt>
+              <dd>The minimum allowed price increment for the instrument under the applicable quotation rules.</dd>
+            </div>
+            <div class="glossary-entry" id="term-scale-in">
+              <dt>Scale In</dt>
+              <dd>Increase a position in stages instead of putting on the full size at once.</dd>
+            </div>
+            <div class="glossary-entry" id="term-scale-out">
+              <dt>Scale Out</dt>
+              <dd>Reduce a position in stages instead of closing the full size at once.</dd>
+            </div>
+            <div class="glossary-entry" id="term-roll">
+              <dt>Roll</dt>
+              <dd>Close one position and open another, often at a different strike or expiration. The new position does not erase the result on the old one.</dd>
+            </div>
+            <div class="glossary-entry" id="term-setup">
+              <dt>Setup</dt>
+              <dd>The conditions that make a trade idea eligible for consideration. A setup can be present without an entry trigger.</dd>
+            </div>
+            <div class="glossary-entry" id="term-trigger">
+              <dt>Trigger</dt>
+              <dd>The condition that prompts a planned action, such as considering an entry or reducing exposure.</dd>
+            </div>
+            <div class="glossary-entry" id="term-invalidation">
+              <dt>Invalidation</dt>
+              <dd>Evidence that the original thesis or setup no longer holds. It need not be the same as a price stop.</dd>
+            </div>
+            <div class="glossary-entry" id="term-margin">
+              <dt>Margin</dt>
+              <dd>Collateral required to support borrowing or positions. A broker’s margin requirement is not a measure of maximum loss.</dd>
+            </div>
+            <div class="glossary-entry" id="term-buying-power">
+              <dt>Buying Power</dt>
+              <dd>The capacity a broker makes available under the account’s current rules and positions. It is not a recommendation for how much to deploy.</dd>
+            </div>
+            <div class="glossary-entry" id="term-leverage">
+              <dt>Leverage</dt>
+              <dd>Taking on exposure large relative to the equity committed. This can magnify gains and losses.</dd>
+            </div>
+            <div class="glossary-entry" id="term-r">
+              <dt>R - Initial Risk Unit</dt>
+              <dd>The initial risk amount defined for a trade. A planned risk amount can differ from actual loss.</dd>
+            </div>
+            <div class="glossary-entry" id="term-r-multiple">
+              <dt>R-Multiple</dt>
+              <dd>A trade result divided by the initial risk unit. If 1R is $100, a $200 gain is +2R.</dd>
+            </div>
+            <div class="glossary-entry" id="term-pnl">
+              <dt>P&amp;L - Profit and Loss</dt>
+              <dd>The amount gained or lost. State whether it is realized or unrealized and whether it includes trading costs.</dd>
+            </div>
+            <div class="glossary-entry" id="term-realized-pnl">
+              <dt>Realized P&amp;L</dt>
+              <dd>Profit or loss on the portion of a position already closed, measured using the applicable cost basis and costs.</dd>
+            </div>
+            <div class="glossary-entry" id="term-unrealized-pnl">
+              <dt>Unrealized P&amp;L</dt>
+              <dd>The gain or loss on an open position at its current valuation. It can change before you get a fill.</dd>
+            </div>
+            <div class="glossary-entry" id="term-drawdown">
+              <dt>Drawdown</dt>
+              <dd>The decline from an earlier equity peak. A drawdown continues until the portfolio regains that peak.</dd>
+            </div>
+            <div class="glossary-entry" id="term-exposure">
+              <dt>Exposure</dt>
+              <dd>A source of sensitivity in a position, such as the underlying price, volatility, or interest rates. Name what the position is exposed to.</dd>
+            </div>
+            <div class="glossary-entry" id="term-hedge">
+              <dt>Hedge</dt>
+              <dd>A position or action intended to offset a specific exposure. A hedge can be imperfect and can introduce other risks.</dd>
+            </div>
+            <div class="glossary-entry" id="term-correlation">
+              <dt>Correlation</dt>
+              <dd>A measure of how two series move together. It does not measure the size of one asset’s move for a given move in the other.</dd>
+            </div>
+            <div class="glossary-entry" id="term-beta">
+              <dt>Beta</dt>
+              <dd>An estimate of how sensitive an asset’s returns are to a benchmark. It depends on the benchmark, sample, and method.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="glossary-group" id="glossary-research">
+          <summary><span>Research &amp; strategy</span><span class="glossary-count">22 terms</span></summary>
+          <dl class="glossary-list">
+            <div class="glossary-entry" id="term-market-effect">
+              <dt>Market Effect</dt>
+              <dd>A behavior, pattern, or phenomenon that exists or occurs in markets. Recurring selling around a scheduled rebalance is an example. An effect can be real without being tradable.</dd>
+            </div>
+            <div class="glossary-entry" id="term-profit-mechanism">
+              <dt>Profit Mechanism</dt>
+              <dd>A market effect we can monetize. It is the reason a trading opportunity might exist. For example, traders may be compensated for bearing a particular risk, or recurring flows may temporarily push prices out of line.</dd>
+            </div>
+            <div class="glossary-entry" id="term-edge">
+              <dt>Edge</dt>
+              <dd>The advantage of a specific way of trading an opportunity: positive expected returns after costs under defined conditions. The profit mechanism explains why the opportunity might exist; edge is whether your rules can capture it.</dd>
+            </div>
+            <div class="glossary-entry" id="term-hypothesis">
+              <dt>Hypothesis</dt>
+              <dd>A specific claim you can test. “This effect exists under these conditions” is testable only once you define the conditions and what would count as evidence against it.</dd>
+            </div>
+            <div class="glossary-entry" id="term-signal">
+              <dt>Signal</dt>
+              <dd>A measured input or rule used to inform a trading decision. A signal can be informative without being a complete strategy.</dd>
+            </div>
+            <div class="glossary-entry" id="term-filter">
+              <dt>Filter</dt>
+              <dd>A rule that narrows which observations or trades qualify. Adding a filter does not automatically improve a strategy’s robustness.</dd>
+            </div>
+            <div class="glossary-entry" id="term-benchmark">
+              <dt>Benchmark</dt>
+              <dd>A reference for comparison. Match the exposure, period, or question being tested rather than picking whichever comparison makes a result look best.</dd>
+            </div>
+            <div class="glossary-entry" id="term-expectancy">
+              <dt>Expectancy</dt>
+              <dd>The average result expected per trade under the stated assumptions, accounting for how often outcomes occur, their sizes, and any costs included.</dd>
+            </div>
+            <div class="glossary-entry" id="term-win-rate">
+              <dt>Win Rate</dt>
+              <dd>The fraction of trades that made money under the chosen accounting. It does not show how large the wins or losses were.</dd>
+            </div>
+            <div class="glossary-entry" id="term-payoff-ratio">
+              <dt>Payoff Ratio</dt>
+              <dd>Average winning trade divided by the absolute size of the average losing trade. It describes outcome size, not how often wins occur.</dd>
+            </div>
+            <div class="glossary-entry" id="term-backtest">
+              <dt>Backtest</dt>
+              <dd>Apply defined rules to historical observations to estimate how a strategy would have behaved. The result depends on the data, assumptions, and costs used.</dd>
+            </div>
+            <div class="glossary-entry" id="term-forward-test">
+              <dt>Forward Test</dt>
+              <dd>Track a fixed strategy on observations that arrive after the rules are set. It can be simulated or live; say which.</dd>
+            </div>
+            <div class="glossary-entry" id="term-in-sample">
+              <dt>In Sample</dt>
+              <dd>Data used to develop a strategy, tune it, or choose between variants. It is useful for development but not an independent check.</dd>
+            </div>
+            <div class="glossary-entry" id="term-out-of-sample">
+              <dt>Out of Sample</dt>
+              <dd>Data held apart from strategy design, tuning, and selection. Once you change rules based on that result, the same data is no longer a clean test of the revised rules.</dd>
+            </div>
+            <div class="glossary-entry" id="term-overfitting">
+              <dt>Overfitting</dt>
+              <dd>Building rules that capture quirks or noise in the development data instead of a pattern that holds up elsewhere. It can make a historical result look much stronger than it is.</dd>
+            </div>
+            <div class="glossary-entry" id="term-look-ahead-bias">
+              <dt>Look-Ahead Bias</dt>
+              <dd>Using information that was not available at the decision time being tested. A signal based on the closing price cannot be assumed known before that close.</dd>
+            </div>
+            <div class="glossary-entry" id="term-survivorship-bias">
+              <dt>Survivorship Bias</dt>
+              <dd>Studying only the assets or strategies that survived to the end, leaving out failures or delistings that were part of the original universe.</dd>
+            </div>
+            <div class="glossary-entry" id="term-sample-size">
+              <dt>Sample Size</dt>
+              <dd>How many observations went into a result. A large raw count can still tell you less than it seems if the observations depend heavily on one another.</dd>
+            </div>
+            <div class="glossary-entry" id="term-robustness">
+              <dt>Robustness</dt>
+              <dd>How well a finding holds up when you change reasonable assumptions, split the sample, or test in different conditions.</dd>
+            </div>
+            <div class="glossary-entry" id="term-transaction-costs">
+              <dt>Transaction Costs</dt>
+              <dd>The costs of putting on or taking off trades, including commissions, fees, and execution costs such as spread and slippage.</dd>
+            </div>
+            <div class="glossary-entry" id="term-monte-carlo">
+              <dt>Monte Carlo Simulation</dt>
+              <dd>Repeatedly simulate outcomes under stated assumptions to see a range of possible paths. The output is only as informative as the assumptions and inputs.</dd>
+            </div>
+            <div class="glossary-entry" id="term-roe-finance">
+              <dt>Return on Equity</dt>
+              <dd>A profitability measure that compares net income with shareholders’ equity. In a company or earnings discussion, ROE usually means this, not rules of engagement.</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <!-- ══ 04 ECOSYSTEM ═══════════════════════════ -->
+    <section class="section" id="ecosystem">
+      <div class="section-head">
+        <span class="num">04</span>
         <h2>Understand the ecosystem</h2>
       </div>
       <p class="section-intro">Patreon manages membership and session access. Discord is where members work together. Use the learning links when you want to go deeper on a topic.</p>
@@ -855,10 +1587,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 04 TIERS ═══════════════════════════════ -->
+    <!-- ══ 05 TIERS ═══════════════════════════════ -->
     <section class="section" id="tiers">
       <div class="section-head">
-        <span class="num">04</span>
+        <span class="num">05</span>
         <h2>What your tier includes</h2>
       </div>
       <p class="section-intro">Outlier Pro includes all four membership pillars. Coaching adds private work with Erik to everything in Outlier Pro.</p>
@@ -976,10 +1708,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 </div>
     </section>
 
-    <!-- ══ 05 WEEK ONE ════════════════════════════ -->
+    <!-- ══ 06 WEEK ONE ════════════════════════════ -->
     <section class="section" id="week-one">
       <div class="section-head">
-        <span class="num">05</span>
+        <span class="num">06</span>
         <h2>Your first week</h2>
       </div>
       <p class="section-intro">Your first week is about access and orientation, not consuming the library. Work the checklist — it tracks in the sidebar as you go.</p>
@@ -1011,10 +1743,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 06 MONTH ONE ═══════════════════════════ -->
+    <!-- ══ 07 MONTH ONE ═══════════════════════════ -->
     <section class="section" id="month-one">
       <div class="section-head">
-        <span class="num">06</span>
+        <span class="num">07</span>
         <h2>Your first month</h2>
       </div>
       <p class="section-intro">Month one is about building the habits that make the community useful. Five things, in this order.</p>
@@ -1090,10 +1822,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 07 FAQ ═════════════════════════════════ -->
+    <!-- ══ 08 FAQ ═════════════════════════════════ -->
     <section class="section" id="faq">
       <div class="section-head">
-        <span class="num">07</span>
+        <span class="num">08</span>
         <h2>Common questions</h2>
       </div>
       <p class="section-intro">The questions new members ask most. If yours is not here, ask in Discord — that is what it is for.</p>
@@ -1186,10 +1918,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 08 POLICIES ════════════════════════════ -->
+    <!-- ══ 09 POLICIES ════════════════════════════ -->
     <section class="section" id="policies">
       <div class="section-head">
-        <span class="num">08</span>
+        <span class="num">09</span>
         <h2>Policies and disclaimer</h2>
       </div>
       <p class="section-intro">Read these once. They govern participation and the use of member materials.</p>
@@ -1222,10 +1954,10 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
       </div>
     </section>
 
-    <!-- ══ 09 DIRECTORY ═══════════════════════════ -->
+    <!-- ══ 10 DIRECTORY ═══════════════════════════ -->
     <section class="section" id="directory">
       <div class="section-head">
-        <span class="num">09</span>
+        <span class="num">10</span>
         <h2>Community quick links</h2>
       </div>
       <p class="section-intro">Member destinations worth bookmarking. Links do not override Patreon or Discord permissions.</p>
@@ -1371,8 +2103,13 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 
   // Blocks that can be individually shown/hidden by search.
   var blocks = Array.prototype.slice.call(
-    document.querySelectorAll('.step, .eco, .channel, .tier, .checklist li, .callout, .matrix tbody tr, .block, .habit, .acc details, .dir a')
+    document.querySelectorAll('.step, .eco, .channel, .tier, .checklist li, .callout, .matrix tbody tr, .block, .habit, .acc details, .dir a, .glossary-entry')
   );
+  var glossaryGroups = Array.prototype.slice.call(document.querySelectorAll('.glossary-group'));
+
+  function normalizeGlossary(value) {
+    return value.toLowerCase().replace(/[-\u2010-\u2015]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
 
   function clearMarks(root) {
     root.querySelectorAll('mark').forEach(function (m) {
@@ -1407,23 +2144,37 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 
   function runSearch(raw) {
     var term = (raw || '').trim().toLowerCase();
+    var wasSearching = document.body.classList.contains('is-searching');
     clearMarks(main);
 
     if (term.length < 2) {
       document.body.classList.remove('is-searching');
       blocks.forEach(function (b) { b.classList.remove('is-hidden'); });
       sections.forEach(function (s) { s.classList.remove('is-hidden'); });
+      glossaryGroups.forEach(function (group) {
+        group.classList.remove('is-hidden');
+        if (wasSearching) group.open = group.dataset.beforeSearch === '1';
+      });
       document.querySelectorAll('.tier, .acc details').forEach(function (d) { d.open = d.dataset.wasOpen === '1'; });
       return;
     }
 
     document.body.classList.add('is-searching');
     var hits = 0;
+    var glossaryTerm = normalizeGlossary(term);
 
     blocks.forEach(function (b) {
-      var match = b.textContent.toLowerCase().indexOf(term) !== -1;
+      var match = b.classList.contains('glossary-entry')
+        ? glossaryTerm.length >= 2 && normalizeGlossary(b.textContent).indexOf(glossaryTerm) !== -1
+        : b.textContent.toLowerCase().indexOf(term) !== -1;
       b.classList.toggle('is-hidden', !match);
       if (match) hits++;
+    });
+    glossaryGroups.forEach(function (group) {
+      if (!wasSearching) group.dataset.beforeSearch = group.open ? '1' : '0';
+      var groupHasMatch = Boolean(group.querySelector('.glossary-entry:not(.is-hidden)'));
+      group.classList.toggle('is-hidden', !groupHasMatch);
+      group.open = groupHasMatch;
     });
 
     // Open any tier accordion that contains a hit so the match is visible.
@@ -1434,7 +2185,7 @@ mark { background: rgba(255,215,0,.3); color: var(--paper); padding: 0 2px; }
 
     // Hide whole sections with no surviving blocks.
     sections.forEach(function (s) {
-      var live = s.querySelectorAll('.step:not(.is-hidden), .eco:not(.is-hidden), .channel:not(.is-hidden), .tier:not(.is-hidden), .checklist li:not(.is-hidden), .callout:not(.is-hidden), .matrix tbody tr:not(.is-hidden), .block:not(.is-hidden), .habit:not(.is-hidden), .acc details:not(.is-hidden), .dir a:not(.is-hidden)');
+      var live = s.querySelectorAll('.step:not(.is-hidden), .eco:not(.is-hidden), .channel:not(.is-hidden), .tier:not(.is-hidden), .checklist li:not(.is-hidden), .callout:not(.is-hidden), .matrix tbody tr:not(.is-hidden), .block:not(.is-hidden), .habit:not(.is-hidden), .acc details:not(.is-hidden), .dir a:not(.is-hidden), .glossary-entry:not(.is-hidden)');
       s.classList.toggle('is-hidden', live.length === 0);
     });
 

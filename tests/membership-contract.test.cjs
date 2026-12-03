@@ -66,6 +66,30 @@ test('members can reach Key Resources and use the approved access paths', () => 
   assert.equal((playlists.match(/href="https:\/\/www\.youtube\.com\/playlist/g) ?? []).length, 5);
 });
 
+test('the member glossary gives distinct concepts their own definitions and jump targets', () => {
+  const glossary = html.match(/<section[^>]+id="glossary"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(glossary, 'glossary must be available without JavaScript');
+  assert.match(glossary, /<h2[^>]*>How We Talk in Outlier Trading<\/h2>/);
+  assert.ok(html.indexOf('id="key-resources"') < html.indexOf('id="glossary"'));
+  assert.ok(html.indexOf('id="glossary"') < html.indexOf('id="ecosystem"'));
+  const definitions = new Map([...glossary.matchAll(/<div class="glossary-entry" id="([^"]+)">\s*<dt>([^<]+)<\/dt>\s*<dd>([\s\S]+?)<\/dd>\s*<\/div>/g)]
+    .map(([, id, term, definition]) => [id, { term, definition: text(definition) }]));
+  assert.ok(definitions.size >= 100);
+  for (const id of ['market-effect', 'profit-mechanism', 'edge', 'out-of-sample', 'overfitting',
+    'vol', 'volatility', 'volume', 'exercise', 'assignment', 'iv-rank', 'iv-percentile',
+    'delta', 'gamma', 'correlation', 'beta', 'sitrep']) {
+    assert.ok(definitions.has('term-' + id), id);
+  }
+  assert.match(definitions.get('term-market-effect').definition, /behavior|phenomenon/i);
+  assert.match(definitions.get('term-profit-mechanism').definition, /market effect we can monetize/i);
+  assert.match(definitions.get('term-edge').definition, /after costs/i);
+  assert.match(definitions.get('term-vol').definition, /volatility by default[\s\S]+volume/i);
+  assert.match(definitions.get('term-sitrep').term, /Situation Report/);
+  for (const scope of ['id="toc-list"', 'aria-label="Mobile contents"']) {
+    assert.match(html.slice(html.indexOf(scope)).split(/<\/(?:nav|ol)>/)[0], /href="#glossary"/, scope);
+  }
+});
+
 test('peer membership manifest matches when supplied', { skip: !process.env.MEMBERSHIP_PEER_ROOT }, () => {
   const peer = JSON.parse(fs.readFileSync(path.join(process.env.MEMBERSHIP_PEER_ROOT, 'membership-facts.json'), 'utf8'));
   assert.deepEqual(peer, facts);
